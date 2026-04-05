@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Jasa Pembuatan Website Responsif | PT Fajar Sifara Nusantara</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', 'Space Grotesk', sans-serif;
+            background-color: #FEFCF5;
+            color: #1E2A2F;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --dark: #1E2A2F;
+            --white: #FFFFFF;
+            --cream: #FEFCF5;
+            --orange: #F27A3D;
+            --orange-light: #FF8C4A;
+            --gray-light: #F0F2F2;
+            --gray-border: #E2E6E9;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            width: 100%;
+        }
+
+        .navbar {
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02), 0 1px 0 var(--gray-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--dark) 0%, #2C3E42 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 12px -6px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+
+        .logo-img i {
+            font-size: 28px;
+            color: var(--orange);
+        }
+
+        .logo-img.real-logo {
+            background: transparent;
+            box-shadow: none;
+        }
+        .real-logo img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+        .logo-text span {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--orange);
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--dark);
+            transition: 0.2s;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        .btn-back {
+            border: 1.5px solid var(--orange);
+            background: transparent;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: var(--orange);
+            text-decoration: none;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .btn-back:hover {
+            background: var(--orange);
+            color: white;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, var(--dark) 0%, #2C3E42 100%);
+            color: white;
+            padding: 60px 0 70px;
+            text-align: center;
+        }
+        .page-hero h1 {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .page-hero h1 span {
+            color: var(--orange);
+        }
+        .page-hero p {
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--gray-border);
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-title h2 {
+            font-size: clamp(1.6rem, 5vw, 2.2rem);
+            font-weight: 700;
+            color: var(--dark);
+        }
+        .section-title p {
+            color: #5B6F78;
+            margin-top: 12px;
+            font-size: clamp(0.85rem, 3vw, 1rem);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+        .service-card {
+            background: var(--white);
+            padding: 32px 24px;
+            border-radius: 28px;
+            border: 1px solid var(--gray-border);
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--orange);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+        }
+        .service-card i {
+            font-size: 2.8rem;
+            color: var(--orange);
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+        .service-card p {
+            color: #5B6F78;
+            font-size: 0.95rem;
+        }
+
+        .not-include {
+            background: #FFF5F0;
+            border-radius: 24px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+        .not-include h3 {
+            text-align: center;
+            margin-bottom: 32px;
+            font-size: clamp(1.3rem, 4vw, 1.6rem);
+        }
+        .not-include-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+        .not-item {
+            background: white;
+            padding: 24px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #FFE0D0;
+        }
+        .not-item i {
+            font-size: 2rem;
+            color: #ccc;
+            margin-bottom: 12px;
+        }
+        .not-item h4 {
+            margin-bottom: 8px;
+        }
+        .not-item p {
+            font-size: 0.85rem;
+            color: #8A6E5E;
+        }
+
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .price-card {
+            background: var(--white);
+            border-radius: 28px;
+            padding: 32px 28px;
+            text-align: center;
+            border: 1px solid var(--gray-border);
+            transition: 0.2s;
+        }
+        .price-card:hover {
+            border-color: var(--orange);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+        }
+        .price-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .price {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 800;
+            color: var(--orange);
+            margin: 20px 0;
+        }
+        .price small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #6F818A;
+        }
+        .price-list {
+            text-align: left;
+            margin: 28px 0;
+            list-style: none;
+        }
+        .price-list li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--gray-border);
+            font-size: 0.9rem;
+        }
+        .price-list li:last-child {
+            border-bottom: none;
+        }
+        .price-list li i.fa-check-circle {
+            color: var(--orange);
+            width: 20px;
+            flex-shrink: 0;
+        }
+        .price-list li i.fa-times-circle {
+            color: #ccc;
+            width: 20px;
+            flex-shrink: 0;
+        }
+        .btn-order {
+            background: var(--orange);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            transition: 0.2s;
+            margin-top: 16px;
+        }
+        .btn-order:hover {
+            background: #E5672A;
+            transform: translateY(-2px);
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 50px 30px;
+            background: linear-gradient(135deg, var(--dark) 0%, #2C3E42 100%);
+            border-radius: 32px;
+            margin: 60px 0;
+            color: white;
+        }
+        .cta-section h3 {
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            margin-bottom: 16px;
+        }
+        .cta-section p {
+            font-size: clamp(0.85rem, 3vw, 1rem);
+        }
+        .cta-section .btn-order {
+            background: var(--orange);
+            margin-top: 24px;
+        }
+        .cta-section .btn-order:hover {
+            background: #FF8C4A;
+        }
+
+        .footer {
+            background: var(--dark);
+            color: #BCC9CF;
+            padding: 48px 0 30px;
+            margin-top: 40px;
+        }
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .footer-logo p {
+            margin-top: 12px;
+            font-size: 0.85rem;
+        }
+        .footer-links {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: #BCC9CF;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .footer-links a:hover {
+            color: var(--orange);
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 48px;
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            .nav-wrapper {
+                flex-direction: column;
+                text-align: center;
+            }
+            .not-include {
+                padding: 28px 20px;
+            }
+            .price-card {
+                padding: 28px 20px;
+            }
+            .cta-section {
+                margin: 40px 0;
+                padding: 40px 20px;
+            }
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            .service-card {
+                padding: 24px 20px;
+            }
+            .price-list li {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="container nav-wrapper">
+        <div class="logo-area">
+            <div class="logo-img" id="dynamicLogo">
+                <i class="fas fa-code"></i>
+            </div>
+            <div class="logo-text">
+                <h1>PT FAJAR SIFARA<br><span>NUSANTARA</span></h1>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Beranda</a>
+            <a href="jasa-website.html">Layanan Website</a>
+            <a href="index.html#kontak">Kontak</a>
+            <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Kembali</a>
+        </div>
+    </div>
+</div>
+
+<section class="page-hero">
+    <div class="container">
+        <h1>Jasa Pembuatan <span>Website Responsif</span></h1>
+        <p>Bikin website modern, keren, bisa dibuka di HP, tablet, maupun laptop. Fokus ke coding & desain doang.</p>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Yang Kami Kerjakan -->
+    <div class="section">
+        <div class="section-title">
+            <h2>Yang Kami Kerjakan</h2>
+            <p>Murni jasa pembuatan website, profesional dan berkualitas</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Responsive Design</h3>
+                <p>Website bisa dibuka di HP, tablet, laptop, dan desktop. Tampilannya rapi di semua ukuran layar.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-paintbrush"></i>
+                <h3>Desain Modern</h3>
+                <p>Tampilan minimalis, aesthetic, enak dilihat, dan sesuai dengan identitas brand Anda.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-code"></i>
+                <h3>Clean Code</h3>
+                <p>Kode bersih, rapi, terstruktur, dan mudah dikembangkan jika ingin menambah fitur.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Yang Tidak Kami Kerjakan -->
+    <div class="not-include">
+        <h3>🚫 Yang <span style="color: var(--orange);">TIDAK</span> Kami Kerjakan</h3>
+        <div class="not-include-grid">
+            <div class="not-item">
+                <i class="fas fa-chart-line"></i>
+                <h4>SEO</h4>
+                <p>Kami fokus bikin websitenya dulu. Urusan SEO bisa dikerjakan sendiri atau pihak lain.</p>
+            </div>
+            <div class="not-item">
+                <i class="fas fa-headset"></i>
+                <h4>Maintenance</h4>
+                <p>Website beres langsung serah terima. Maintenance bisa request terpisah.</p>
+            </div>
+            <div class="not-item">
+                <i class="fas fa-server"></i>
+                <h4>Hosting & Domain</h4>
+                <p>Client urus hosting sendiri, atau kami bantu (biaya terpisah).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Paket Harga -->
+    <div class="section">
+        <div class="section-title">
+            <h2>Pilihan Paket</h2>
+            <p>Sesuai kebutuhan, harga bersahabat</p>
+        </div>
+        <div class="price-grid">
+            <div class="price-card">
+                <h3>Basic</h3>
+                <div class="price">Rp 300.000 <small>/site</small></div>
+                <ul class="price-list">
+                    <li><i class="fas fa-check-circle"></i> Maksimal 5 Halaman</li>
+                    <li><i class="fas fa-check-circle"></i> Desain Responsif</li>
+                    <li><i class="fas fa-check-circle"></i> Form Kontak</li>
+                    <li><i class="fas fa-check-circle"></i> 1x Revisi Desain</li>
+                    <li><i class="fas fa-times-circle"></i> Tidak termasuk SEO</li>
+                    <li><i class="fas fa-times-circle"></i> Tidak termasuk maintenance</li>
+                </ul>
+                <a href="index.html#kontak" class="btn-order">Pesan Sekarang</a>
+            </div>
+
+            <div class="price-card">
+                <h3>Professional</h3>
+                <div class="price">Rp 500.000 <small>/site</small></div>
+                <ul class="price-list">
+                    <li><i class="fas fa-check-circle"></i> Maksimal 10 Halaman</li>
+                    <li><i class="fas fa-check-circle"></i> Desain Responsif + Animasi</li>
+                    <li><i class="fas fa-check-circle"></i> Form Kontak + Google Maps</li>
+                    <li><i class="fas fa-check-circle"></i> 3x Revisi Desain</li>
+                    <li><i class="fas fa-check-circle"></i> Desain lebih kompleks</li>
+                    <li><i class="fas fa-times-circle"></i> Tidak termasuk SEO</li>
+                    <li><i class="fas fa-times-circle"></i> Tidak termasuk maintenance</li>
+                </ul>
+                <a href="index.html#kontak" class="btn-order">Pesan Sekarang</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+        <h3>Punya ide website?</h3>
+        <p>Konsultasi gratis dulu, kita diskusiin mau bikin website kayak gimana.</p>
+        <a href="index.html#kontak" class="btn-order"><i class="fas fa-paper-plane"></i> Hubungi Sekarang</a>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                    <i class="fas fa-code" style="font-size: 28px; color: var(--orange);"></i>
+                    <span style="font-weight: 700; font-size: 1.2rem; color: white;">PT FAJAR SIFARA NUSANTARA</span>
+                </div>
+                <p>Didirikan oleh M. Fajar Danu Ptyo | 2024</p>
+                <p style="font-size: 0.8rem;">Jasa Pembuatan Website Responsif</p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <a href="index.html">Beranda</a><br><br>
+                    <a href="jasa-website.html">Layanan Website</a>
+                </div>
+                <div>
+                    <a href="index.html#kontak">Kontak</a><br><br>
+                    <a href="#">Kebijakan Privasi</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 PT FAJAR SIFARA NUSANTARA - Dikembangkan oleh M. Fajar Danu Ptyo. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<script>
+    const logoContainer = document.getElementById('dynamicLogo');
+    if(logoContainer) {
+        const imgTest = new Image();
+        imgTest.onload = function() {
+            logoContainer.innerHTML = '';
+            logoContainer.classList.add('real-logo');
+            const imgElem = document.createElement('img');
+            imgElem.src = 'logo/logo.png';
+            imgElem.alt = 'Logo PT Fajar Sifara Nusantara';
+            imgElem.style.width = '52px';
+            imgElem.style.height = '52px';
+            imgElem.style.objectFit = 'contain';
+            logoContainer.appendChild(imgElem);
+        };
+        imgTest.onerror = function() {
+            logoContainer.innerHTML = '<i class="fas fa-code"></i>';
+            logoContainer.classList.remove('real-logo');
+        };
+        imgTest.src = 'logo/logo.png';
+    }
+</script>
+
+</body>
+</html>

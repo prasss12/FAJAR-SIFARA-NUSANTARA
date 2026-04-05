@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>PT Fajar Sifara Nusantara | Jasa Pembuatan Website & Brand Syvarix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* --- Style CSS (SAMA PERSIS SEPERTI SEBELUMNYA, TIDAK BERUBAH) --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Inter', 'Space Grotesk', sans-serif; background-color: #FEFCF5; color: #1E2A2F; line-height: 1.5; overflow-x: hidden; }
+        :root { --dark: #1E2A2F; --white: #FFFFFF; --cream: #FEFCF5; --orange: #F27A3D; --orange-light: #FF8C4A; --gray-light: #F0F2F2; --gray-border: #E2E6E9; --purple: #7B4B9A; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; width: 100%; }
+        .navbar { background: var(--white); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02), 0 1px 0 var(--gray-border); position: sticky; top: 0; z-index: 100; width: 100%; }
+        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; flex-wrap: wrap; gap: 16px; }
+        .logo-area { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .logo-img { width: 48px; height: 48px; background: linear-gradient(135deg, var(--dark) 0%, #2C3E42 100%); border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 12px -6px rgba(0,0,0,0.1); flex-shrink: 0; }
+        .logo-img i { font-size: 28px; color: var(--orange); }
+        .logo-img.real-logo { background: transparent; box-shadow: none; }
+        .real-logo img { max-width: 100%; height: auto; display: block; width: 52px; height: 52px; object-fit: contain; }
+        .logo-text h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.3px; color: var(--dark); line-height: 1.2; }
+        .logo-text span { font-size: 0.75rem; font-weight: 500; color: var(--orange); letter-spacing: 0.3px; }
+        .nav-links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+        .nav-links a { text-decoration: none; font-weight: 500; color: var(--dark); transition: 0.2s; font-size: 0.95rem; white-space: nowrap; }
+        .nav-links a:hover { color: var(--orange); }
+        .btn-outline { border: 1.5px solid var(--orange); background: transparent; padding: 8px 20px; border-radius: 40px; font-weight: 600; color: var(--orange); transition: all 0.2s; text-decoration: none; white-space: nowrap; }
+        .btn-outline:hover { background: var(--orange); color: white; border-color: var(--orange); }
+        .hero { padding: 60px 0 70px 0; }
+        .hero-grid { display: flex; align-items: center; gap: 48px; flex-wrap: wrap; }
+        .hero-content { flex: 1.2; min-width: 280px; }
+        .hero-badge { display: inline-block; background: rgba(242, 122, 61, 0.1); color: var(--orange); font-weight: 600; font-size: 0.85rem; padding: 6px 16px; border-radius: 40px; margin-bottom: 24px; }
+        .hero-content h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: var(--dark); margin-bottom: 20px; }
+        .hero-content h1 span { color: var(--orange); border-bottom: 3px solid var(--orange); }
+        .hero-desc { font-size: clamp(0.95rem, 3vw, 1.1rem); color: #4A5B62; max-width: 550px; margin-bottom: 32px; }
+        .btn-primary { background: var(--orange); color: white; border: none; padding: 14px 32px; border-radius: 50px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 6px 14px rgba(242, 122, 61, 0.25); text-decoration: none; }
+        .btn-primary:hover { background: #E5672A; transform: translateY(-2px); }
+        .hero-stats { flex: 0.9; background: var(--white); border-radius: 32px; padding: 30px; box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.05); border: 1px solid var(--gray-border); min-width: 250px; }
+        .stat-item { margin-bottom: 28px; }
+        .stat-number { font-size: 2rem; font-weight: 800; color: var(--dark); }
+        .stat-label { font-size: 0.85rem; color: #6F818A; letter-spacing: 0.3px; }
+        .section { padding: 60px 0; border-top: 1px solid var(--gray-border); }
+        .section-title { text-align: center; margin-bottom: 48px; }
+        .section-title h2 { font-size: clamp(1.6rem, 5vw, 2.2rem); font-weight: 700; color: var(--dark); }
+        .section-title p { color: #5B6F78; max-width: 600px; margin: 12px auto 0; font-size: clamp(0.85rem, 3vw, 1rem); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+        .service-card { background: var(--white); padding: 32px 24px; border-radius: 28px; transition: all 0.25s ease; border: 1px solid var(--gray-border); text-align: center; cursor: pointer; text-decoration: none; display: block; color: inherit; }
+        .service-card:hover { transform: translateY(-8px); border-color: var(--orange-light); box-shadow: 0 20px 30px -12px rgba(0,0,0,0.05); }
+        .service-icon { font-size: 2.8rem; color: var(--orange); margin-bottom: 20px; }
+        .service-card h3 { font-size: 1.5rem; margin-bottom: 12px; font-weight: 600; }
+        .service-card p { color: #5B6F78; font-size: 0.95rem; }
+        .brand-card { background: linear-gradient(135deg, #F9F5FF 0%, #F3EEFA 100%); border-color: var(--purple); }
+        .brand-card .service-icon { color: var(--purple); }
+        .brand-card:hover { border-color: var(--purple); }
+        .brand-badge { display: inline-block; background: var(--purple); color: white; font-size: 0.7rem; padding: 4px 12px; border-radius: 20px; margin-top: 12px; }
+        .whyus-grid { display: flex; gap: 48px; flex-wrap: wrap; align-items: center; }
+        .whyus-content { flex: 1; min-width: 280px; }
+        .whyus-feature { display: flex; gap: 20px; margin-bottom: 28px; align-items: flex-start; }
+        .feature-icon { background: rgba(242, 122, 61, 0.1); width: 52px; height: 52px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 26px; color: var(--orange); flex-shrink: 0; }
+        .feature-text h4 { font-weight: 700; margin-bottom: 6px; }
+        .whyus-image { flex: 1; background: linear-gradient(145deg, #EFF3F2, #FFFFFF); border-radius: 40px; padding: 40px; text-align: center; border: 1px solid var(--gray-border); min-width: 280px; }
+        .whyus-image i { font-size: clamp(60px, 10vw, 110px); color: var(--orange); opacity: 0.8; }
+        .contact-section { background: var(--white); border-radius: 48px; box-shadow: 0 12px 35px rgba(0, 0, 0, 0.03); padding: 48px 40px; margin: 40px 0 60px; border: 1px solid var(--gray-border); }
+        .contact-flex { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
+        .contact-info { flex: 1; min-width: 260px; }
+        .contact-info h3 { font-size: clamp(1.5rem, 4vw, 1.8rem); margin-bottom: 24px; }
+        .contact-detail { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; flex-wrap: wrap; }
+        .contact-detail i { width: 46px; height: 46px; background: rgba(242,122,61,0.1); border-radius: 60px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--orange); flex-shrink: 0; }
+        .contact-detail p { font-weight: 500; word-break: break-word; }
+        .social-icons { display: flex; gap: 16px; margin-top: 30px; flex-wrap: wrap; }
+        .social-icons a { background: var(--gray-light); width: 44px; height: 44px; border-radius: 30px; display: flex; align-items: center; justify-content: center; color: var(--dark); font-size: 1.3rem; transition: 0.2s; text-decoration: none; }
+        .social-icons a:hover { background: var(--orange); color: white; }
+        .contact-form { flex: 1; min-width: 260px; }
+        .input-group { margin-bottom: 20px; }
+        .input-group input, .input-group textarea { width: 100%; padding: 14px 18px; border-radius: 20px; border: 1px solid var(--gray-border); background: var(--cream); font-family: 'Inter', sans-serif; font-size: 0.95rem; outline: none; transition: 0.2s; }
+        .input-group input:focus, .input-group textarea:focus { border-color: var(--orange); }
+        button[type="submit"] { background: var(--dark); color: white; border: none; padding: 12px 28px; border-radius: 40px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        button[type="submit"]:hover { background: var(--orange); }
+        .footer { background: var(--dark); color: #BCC9CF; padding: 48px 0 30px; margin-top: 40px; }
+        .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; }
+        .footer-logo p { margin-top: 12px; font-size: 0.85rem; }
+        .footer-links { display: flex; gap: 40px; flex-wrap: wrap; }
+        .footer-links a { color: #BCC9CF; text-decoration: none; font-size: 0.9rem; }
+        .footer-links a:hover { color: var(--orange); }
+        .copyright { text-align: center; margin-top: 48px; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; }
+        @media (max-width: 768px) { .container { padding: 0 20px; } .nav-wrapper { flex-direction: column; text-align: center; } .hero { padding: 40px 0 50px; } .hero-grid { flex-direction: column; } .contact-section { padding: 32px 24px; } .whyus-grid { flex-direction: column; } .footer-inner { flex-direction: column; text-align: center; } .footer-links { justify-content: center; } }
+        @media (max-width: 480px) { .container { padding: 0 16px; } .hero-stats { padding: 20px; } .service-card { padding: 24px 20px; } .contact-detail { gap: 12px; } }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="container nav-wrapper">
+        <div class="logo-area">
+            <div class="logo-img" id="dynamicLogo">
+                <i class="fas fa-code"></i>
+            </div>
+            <div class="logo-text">
+                <h1>PT FAJAR SIFARA<br><span>NUSANTARA</span></h1>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Beranda</a>
+            <a href="jasa-website.html">Layanan Website</a>
+            <a href="#kontak">Kontak</a>
+            <a href="#kontak" class="btn-outline">Konsultasi</a>
+        </div>
+    </div>
+</div>
+
+<main>
+    <div class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fas fa-crown"></i> Berdiri Sejak 2024</div>
+                <h1>Solusi <span>Digital & Lifestyle</span> untuk Anda</h1>
+                <p class="hero-desc">PT Fajar Sifara Nusantara didirikan oleh <strong>M. Fajar Danu Ptyo</strong> pada tahun 2024. Kami menyediakan layanan jasa pembuatan website profesional dan memiliki brand parfum eksklusif <strong>Syvarix</strong>.</p>
+                <a href="jasa-website.html" class="btn-primary"><i class="fas fa-paper-plane"></i> Lihat Layanan Website</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">2024</div>
+                    <div class="stat-label">Tahun Berdiri</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">M. Fajar</div>
+                    <div class="stat-label">Danu Ptyo - Founder</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Brand & Layanan</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="layanan">
+        <div class="container">
+            <div class="section-title">
+                <h2>Layanan & Brand Kami</h2>
+                <p>Dua pilar utama PT Fajar Sifara Nusantara: Digital Solutions & Lifestyle Products</p>
+            </div>
+            <div class="services-grid">
+                <a href="jasa-website.html" class="service-card">
+                    <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Jasa Pembuatan Website</h3>
+                    <p>Website company profile, responsif, modern. Solusi digital terbaik untuk bisnis Anda.</p>
+                    <div style="margin-top: 16px; color: var(--orange); font-size: 0.85rem;">Klik untuk detail →</div>
+                </a>
+
+                <div class="service-card brand-card" id="syvarixCard">
+                    <div class="service-icon"><i class="fas fa-spa"></i></div>
+                    <h3>Syvarix <span class="brand-badge">Brand Parfum</span></h3>
+                    <p>Weaving dreams into fragrance. Parfum eksklusif dengan aroma premium yang mencerminkan keanggunan dan karakter.</p>
+                    <div style="margin-top: 16px; color: var(--purple); font-size: 0.85rem;">✨ Temukan wewangianmu</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="syvarixModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center;">
+        <div style="background: white; max-width: 500px; margin: 20px; padding: 40px; border-radius: 32px; text-align: center; position: relative;">
+            <i class="fas fa-times" style="position: absolute; top: 20px; right: 20px; font-size: 24px; cursor: pointer; color: #999;" onclick="closeModal()"></i>
+            <i class="fas fa-spa" style="font-size: 60px; color: #7B4B9A; margin-bottom: 20px;"></i>
+            <h2 style="color: #7B4B9A;">Syvarix</h2>
+            <p style="margin: 16px 0; color: #4a5568;">"Weaving dreams into fragrance"</p>
+            <p style="margin-bottom: 24px;">Syvarix adalah brand parfum premium dari PT Fajar Sifara Nusantara. Setiap aroma dirancang untuk memberikan pengalaman wewangian yang tak terlupakan, elegan, dan penuh karakter.</p>
+            <div style="background: #F3EEFA; border-radius: 20px; padding: 16px;">
+                <p><i class="fab fa-instagram"></i> @syvarix.fragrance</p>
+                <p style="font-size: 0.85rem; margin-top: 8px;">Coming soon on official store</p>
+            </div>
+            <button onclick="closeModal()" style="margin-top: 24px; background: #7B4B9A; color: white; border: none; padding: 10px 24px; border-radius: 40px; cursor: pointer;">Tutup</button>
+        </div>
+    </div>
+
+    <div class="container" style="margin-bottom: 20px;">
+        <div class="whyus-grid">
+            <div class="whyus-content">
+                <div class="section-title" style="text-align: left; margin-bottom: 28px;">
+                    <h2>Tentang Founder</h2>
+                    <p>Dikenal oleh M. Fajar Danu Ptyo</p>
+                </div>
+                <div class="whyus-feature">
+                    <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
+                    <div class="feature-text">
+                        <h4>M. Fajar Danu Ptyo</h4>
+                        <p>Founder & CEO PT Fajar Sifara Nusantara. Berpengalaman dalam pengembangan web dan branding produk lifestyle.</p>
+                    </div>
+                </div>
+                <div class="whyus-feature">
+                    <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                    <div class="feature-text">
+                        <h4>Visi 2024 & Beyond</h4>
+                        <p>Menjadi perusahaan terdepan dalam solusi digital sekaligus menghadirkan produk wewangian berkualitas tinggi.</p>
+                    </div>
+                </div>
+                <div class="whyus-feature">
+                    <div class="feature-icon"><i class="fas fa-handshake"></i></div>
+                    <div class="feature-text">
+                        <h4>Komitmen Kami</h4>
+                        <p>Memberikan layanan terbaik, inovatif, dan berkualitas untuk setiap klien dan pelanggan Syvarix.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="whyus-image">
+                <i class="fas fa-code"></i>
+                <i class="fas fa-leaf" style="margin-left: 20px; font-size: 80px; color: var(--purple);"></i>
+                <h3 style="margin-top: 24px; color: var(--dark);">#FajarSifaraNusantara</h3>
+                <p style="margin-top: 10px;">Website Profesional & Syvarix Parfum</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="kontak">
+        <div class="contact-section">
+            <div class="contact-flex">
+                <div class="contact-info">
+                    <h3>Hubungi Kami</h3>
+                    <p style="margin-bottom: 28px;">Ada pertanyaan tentang layanan website atau brand Syvarix? Hubungi tim kami.</p>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <p><strong>Email:</strong> pt.fajarsyifa@gmail.com</p>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fab fa-instagram"></i>
+                        <p><strong>Instagram PT Fajar Sifara:</strong> @pt.fajarsifara</p>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fab fa-instagram"></i>
+                        <p><strong>Instagram Syvarix:</strong> @syvarix.fragrance</p>
+                    </div>
+                    <div class="social-icons">
+                        <a href="https://instagram.com/pt.fajarsifara" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="mailto:pt.fajarsyifa@gmail.com"><i class="fas fa-envelope"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h4 style="margin-bottom: 20px;">Kirim pesan cepat</h4>
+                    <!-- FORM DI SINI! Action dan method sudah diperbaiki -->
+                    <form action="https://formspree.io/f/xzdkkayb" method="POST" id="quickForm">
+                        <div class="input-group">
+                            <input type="text" name="name" placeholder="Nama lengkap" required id="nameInput">
+                        </div>
+                        <div class="input-group">
+                            <input type="email" name="email" placeholder="Email aktif" required id="emailInput">
+                        </div>
+                        <div class="input-group">
+                            <textarea name="message" rows="3" placeholder="Butuh website? atau info Syvarix?"></textarea>
+                        </div>
+                        <button type="submit">Kirim Konsultasi <i class="fas fa-arrow-right"></i></button>
+                    </form>
+                    <p id="formFeedback" style="margin-top: 16px; font-size: 0.8rem; color: var(--orange);"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                    <i class="fas fa-code" style="font-size: 28px; color: var(--orange);"></i>
+                    <span style="font-weight: 700; font-size: 1.2rem; color: white;">PT FAJAR SIFARA NUSANTARA</span>
+                </div>
+                <p>Didirikan oleh M. Fajar Danu Ptyo | 2024</p>
+                <p style="font-size: 0.8rem;">Jasa Pembuatan Website | Brand Parfum Syvarix</p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <a href="jasa-website.html">Layanan Website</a><br><br>
+                    <a href="#">Syvarix Fragrance</a>
+                </div>
+                <div>
+                    <a href="#">Kebijakan Privasi</a><br><br>
+                    <a href="#">Syarat & Ketentuan</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 PT FAJAR SIFARA NUSANTARA - Dikembangkan oleh M. Fajar Danu Ptyo. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Form handling dengan Formspree akan redirect ke halaman thank you
+    const form = document.getElementById('quickForm');
+    const feedback = document.getElementById('formFeedback');
+    if(form) {
+        form.addEventListener('submit', function(e) {
+            // Tidak perlu e.preventDefault() karena form akan dikirim ke Formspree
+            // Tampilkan pesan loading
+            if(feedback) {
+                feedback.innerHTML = 'Mengirim pesan...';
+                feedback.style.color = 'var(--orange)';
+            }
+            // Form akan dikirim secara alami ke Formspree
+            // Setelah sukses, Formspree akan redirect ke halaman thank you default mereka
+        });
+    }
+
+    const logoContainer = document.getElementById('dynamicLogo');
+    if(logoContainer) {
+        const imgTest = new Image();
+        imgTest.onload = function() {
+            logoContainer.innerHTML = '';
+            logoContainer.classList.add('real-logo');
+            const imgElem = document.createElement('img');
+            imgElem.src = 'logo/logo.png';
+            imgElem.alt = 'Logo PT Fajar Sifara Nusantara';
+            imgElem.style.width = '52px';
+            imgElem.style.height = '52px';
+            imgElem.style.objectFit = 'contain';
+            logoContainer.appendChild(imgElem);
+        };
+        imgTest.onerror = function() {
+            logoContainer.innerHTML = '<i class="fas fa-code"></i>';
+            logoContainer.classList.remove('real-logo');
+        };
+        imgTest.src = 'logo/logo.png';
+    }
+
+    const syvarixCard = document.getElementById('syvarixCard');
+    const modal = document.getElementById('syvarixModal');
+    function closeModal() {
+        modal.style.display = 'none';
+    }
+    if(syvarixCard) {
+        syvarixCard.addEventListener('click', function() {
+            modal.style.display = 'flex';
+        });
+    }
+    window.onclick = function(event) {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    }
+</script>
+</body>
+</html>
